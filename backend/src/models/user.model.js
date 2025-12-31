@@ -1,17 +1,15 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt"
+
 const userSchema = new mongoose.Schema(
   {
-    username: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+    // ===== AUTH DATA =====
     email: {
       type: String,
       required: true,
       unique: true,
       lowercase: true,
+      index: true,
     },
     password: {
       type: String,
@@ -20,10 +18,38 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["student", "admin", "educator"],
+      enum: ["student", "educator", "admin"],
       default: "student",
-      required:true
     },
+
+    // ===== PROFILE DATA =====
+    username: {
+      type: String,
+      trim: true,
+    },
+    firstname: {
+      type: String,
+      trim: true,
+    },
+    lastname: {
+      type: String,
+      trim: true,
+    },
+    pictureUrl: {
+      type: String,
+      default: null,
+    },
+    tags: {
+      type: [String],
+      default: [],
+    },
+
+    // ===== FLOW CONTROL =====
+    isProfileCompleted: {
+      type: Boolean,
+      default: false,
+    },
+
     isAdmin: {
       type: Boolean,
       default: false,
@@ -31,6 +57,8 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+ 
 // secure the password with the bcrypt
  userSchema.pre("save", async function(next){
     const user=this;
