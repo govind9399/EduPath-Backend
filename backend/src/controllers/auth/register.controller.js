@@ -7,14 +7,12 @@ export const register = async (req, res) => {
   try {
      console.log(req.body);
     const { username, email, password ,role} = req.body;
-
     // 1. Validate input
     if (!username || !email || !password) {
       return res.status(400).json({
         message: "Username, email, and password are required",
       });
     }
-
     if (password.length < 6) {
       return res.status(400).json({
         message: "Password must be at least 6 characters long",
@@ -31,7 +29,7 @@ export const register = async (req, res) => {
       });
     }
     // 4. Create user
-    const user = await User.create({
+    const user = await User.insertOne({
       username,
       email,
       password,
@@ -56,7 +54,7 @@ export const register = async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "7d" }
     );
-
+  
     // 7. Send response
     res.status(201).json({
       message: "Registration successful",
