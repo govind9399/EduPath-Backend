@@ -21,7 +21,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin:
+    ["http://localhost:5173",
+    "https://edu-path-frontend-git-main-govind-patel-s-projects.vercel.app"
+    ],
     credentials: true,
   })
 );
